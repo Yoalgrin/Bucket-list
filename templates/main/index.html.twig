@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}Welcome · Bucket-List{% endblock %}
+
+{% block content %}
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="p-4 p-md-5 bg-light border rounded-3 mb-4">
+                    <h1 class="display-6 mb-2">Welcome to <span class="fw-bold">Bucket-List</span></h1>
+                    <p class="lead mb-3">
+                        “This app lets you list wishes and edit or delete them once they’re done. Enjoy! 🙂”
+                    </p>
+                </div>
+
+                {% if wishes is defined %}
+                    <hr class="my-4">
+                    <h2 class="h5 mb-3">Latest wishes</h2>
+                    {% if wishes|length %}
+                        <ul class="list-group">
+                            {% for wish in wishes %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <a class="link-secondary" href="{{ path('app_wish_detail', { id: wish.id }) }}">
+                                            {{ wish.title }}
+                                        </a>
+                                        <div class="small text-muted">
+                                            by {{ wish.author }} · {{ wish.dateCreated|date('Y-m-d') }}
+                                        </div>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted">No wishes yet. Be the first to add one!</p>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

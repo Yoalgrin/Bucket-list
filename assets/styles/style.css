@@ -1,0 +1,48 @@
+/* Fond beige global */
+body {
+    background-color: #F3E7DA; /* beige doux */
+    margin: 0;
+}
+
+/* Bandeau vert/gris "cacad'oie" */
+.site-header {
+    background-color: #9AA187; /* vert-gris sourd */
+    color: #0f1a1a;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+}
+.site-header h1 { color: #0f1a1a; }
+.site-header img { filter: none; }
+
+/* Ligne "Home" sous le bandeau */
+.site-breadcrumb {
+    background: transparent;
+}
+.crumb-link {
+    font-size: .95rem;
+    text-decoration: none;
+    color: #0f1a1a;
+}
+.crumb-link:hover { text-decoration: underline; }
+
+/* Carte de contenu  */
+.content-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: .5rem;
+    padding: 1.25rem;
+}
+
+/* Footer clair légèrement beige */
+.site-footer {
+    background-color: #E3D6CC;
+    border-top: 1px solid rgba(0,0,0,.08);
+}
+h2 {
+    font-size: 2rem;
+    margin-top: 1rem;
+    margin-bottom: .75rem;
+}
+nav a {
+    margin-right: 5px;
+}
+

@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{# calcule si on est en édition (id non nul) #}
+{% set is_edit = wish_form.vars.data.id is not null %}
+
+{% block title %}{{ is_edit ? 'Modify idea' : 'Add your idea' }}{% endblock %}
+
+{% block content %}
+    <h1 class="mb-3">{{ is_edit ? 'Modify' : 'Create' }} a wish</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-6">
+            {{ form_start(wish_form) }}
+            {{ form_widget(wish_form) }}
+            <button class="btn btn-primary mt-2">
+                {{ is_edit ? 'Save changes' : 'Enregistrer' }}
+            </button>
+            {{ form_end(wish_form) }}
+        </div>
+    </div>
+{% endblock %}
